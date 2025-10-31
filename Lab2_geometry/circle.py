@@ -15,3 +15,15 @@ class Circle:
         self.x = x
         self.y = y
         self.radius = radius
+
+    @property
+    # För att kunna beräkna cirkelns area
+    def area(self) -> float:
+        return math.pi * self.radius ** 2
+    
+    @property
+    # Här beräknas cikelns omkrets
+    def grith(self) -> float:
+        return 2 * math.pi * self.radius
+    
+print(Circle.area)
