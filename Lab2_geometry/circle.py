@@ -25,5 +25,13 @@ class Circle:
     # Här beräknas cikelns omkrets
     def grith(self) -> float:
         return 2 * math.pi * self.radius
-    
+
+    # För att kunna röra dx i x led och dy i y led
+    def move_circle(self, dx: float, dy: float):
+        if not all (isinstance(v, (int, float))for v in [dx, dy]):
+            raise TypeError("dx och dy ska vara siffror")
+        
+        self.dx += dx
+        self.dy += dy
+
 print(Circle.area)
