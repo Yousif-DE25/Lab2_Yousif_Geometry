@@ -34,4 +34,12 @@ class Circle:
         self.dx += dx
         self.dy += dy
 
+    """ Jämförelser och olika tester för koden"""
+
+    # Jämföra två cirklar
+    def __eq__(self, other) -> bool:
+        if isinstance(other, Circle):
+            raise math.isclose(self.radius, other.radius)
+        return False
+
 print(Circle.area)
