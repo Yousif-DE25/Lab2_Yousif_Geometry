@@ -3,7 +3,7 @@ import math
 
 class Circle:
 
-    """ En class som skapar en cirkel i 2D """
+    """ En class som skapar en cirkel"""
     
     # Börjar med att skapa x och y med en radie
     def __init__(self, x: float = 0, y: float = 0, radius: float = 1):
