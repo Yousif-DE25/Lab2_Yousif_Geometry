@@ -38,7 +38,7 @@ class Circle:
     def is_unit_circle(self):
         return math.isclose(self.radius, 1) and self.x == 0 and self.y == 0
 
-    """ Jämförelser och olika tester för koden"""
+    """ Jämförelser operatorer, tester för koden"""
 
     # Jämföra två cirklar med dess radie
     def __eq__(self, other) -> bool:
