@@ -77,5 +77,3 @@ class Circle:
     # Returnerar en mer teknisk och objektiv text
     def __repr__(self) -> str:
         return f"Cirkel (x = {self.x}, y = {self.y}, radius = {self.radius})" 
-
-print(Circle.area)
