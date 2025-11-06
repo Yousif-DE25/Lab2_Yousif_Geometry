@@ -31,8 +31,8 @@ class Circle:
         if not all (isinstance(v, (int, float))for v in [dx, dy]):
             raise TypeError("dx och dy ska vara siffror")
         
-        self.dx += dx
-        self.dy += dy
+        self.x += dx
+        self.y += dy
 
     # Visar True ifall cirkeln är en enhetscirkel alltså, radie = 1 och centrum = 0/origo
     def is_unit_circle(self):
@@ -43,7 +43,7 @@ class Circle:
     # Jämföra två cirklar med dess radie
     def __eq__(self, other) -> bool:
         if isinstance(other, Circle):
-            raise math.isclose(self.radius, other.radius)
+            return math.isclose(self.radius, other.radius)
         return False
     
     # Visar True ifall cirkelns area är mindre än den andra
@@ -74,7 +74,7 @@ class Circle:
     def __str__(self) -> str:
         return f"Cirkel (center = ({self.x}, {self.y}), radius = {self.radius})"
     
-    # Returnerar en mer objektiv text
+    # Returnerar en mer teknisk och objektiv text
     def __repr__(self) -> str:
         return f"Cirkel (x = {self.x}, y = {self.y}, radius = {self.radius})" 
 

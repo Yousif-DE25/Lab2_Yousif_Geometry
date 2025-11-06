@@ -28,39 +28,54 @@ class Rectangle:
     def translate(self, dx: float, dy: float) -> None:
         if not all(isinstance(v, (int, float)) for v in [dx, dy]):
             raise TypeError("dx och dy ska vara siffror")
-        self.dx += dx
-        self.dy += dy
+
+        self.x += dx
+        self.y += dy
 
     # Kontrollerar ifall att det är en kvadrat
     def is_square(self) -> bool:
         return self.width == self.height
-    
+
     """ Jämförelse operatorer"""
 
     # Jämför rektanglars area, men även en rektangel och en cirkels area
     def __eq__(self, other) -> bool:
-        if hasattr(other, "area"):
+        if isinstance(other, Rectangle):
             return self.area == other.area
         return False
-    
-    #
-    def __gt__(self, other) -> bool:
-        if hasattr(other, "area"):
-            return self.area > other.area
-        return NotImplemented
-    
+
+    # Visar True ifall rektangeln är mindre än den andra
     def __lt__(self, other) -> bool:
-        if hasattr(other, "area"):
+        try:
             return self.area < other.area
-        return NotImplemented
-    
-    def __ge__(self, other) -> bool:
-        if hasattr(other, "area"):
-            return self.area >= other.area
-        return NotImplemented
-    
+        except AttributeError:
+            return NotImplemented
+
+    # Visar ifall rektangeln är större än den andra
+    def __gt__(self, other) -> bool:
+        try:
+            return self.area > other.area
+        except AttributeError:
+            return NotImplemented
+
+    # Visar om rektangeln är mindre eller likamed den andra rektangeln
     def __le__(self, other) -> bool:
-        if hasattr(other, "area"):
+        try:
             return self.area <= other.area
-        return NotImplemented
+        except AttributeError:
+            return NotImplemented
         
+    # Visar ifall rektangeln är större eller likamed den andra
+    def __ge__(self, other) -> bool:
+        try:
+            return self.area >= other.area
+        except AttributeError:
+            return NotImplemented
+    
+    # Returnerar en text till användaren
+    def __str__(self) -> str:
+        return f"Rectangle (center = ({self.x}, {self.y}), width = {self.width}, height = {self.height})"
+    
+    # Returnerar en mer teknsik och objektiv text
+    def __repr__(self) -> str:
+        return f"Rectangle (x = {self.x}, y = {self.y},  width = {self.width}, height = {self.height}"
